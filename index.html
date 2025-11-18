@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文具普通话学习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", "微軟正黑體", Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .speed-slider {
+            width: 150px;
+        }
+        
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .item-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin: 0 auto 15px;
+            display: block;
+        }
+        
+        .item-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .item-pinyin {
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .play-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .play-button:hover {
+            background: #2980b9;
+        }
+        
+        .instructions {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>文具普通話學習</h1>
+            <p class="subtitle">點擊單字聆聽普通話發音</p>
+        </header>
+        
+        <div class="controls">
+            <div class="speed-control">
+                <span>語速:</span>
+                <input type="range" min="0.5" max="2" step="0.1" value="1" class="speed-slider" id="speedSlider">
+                <span id="speedValue">正常</span>
+            </div>
+        </div>
+        
+        <div class="items-grid">
+            <!-- 貼紙 -->
+            <div class="item-card" data-word="貼紙" data-pinyin="tiē zhǐ">
+                <img src="https://thstationery.com.hk/product_images/t/294/__86859_zoom.jpg" alt="貼紙" class="item-image">
+                <div class="item-name">貼紙</div>
+                <div class="item-pinyin">tiē zhǐ</div>
+                <button class="play-button">播放發音</button>
+            </div>
+            
+            <!-- 色紙 -->
+            <div class="item-card" data-word="色紙" data-pinyin="sè zhǐ">
+                <img src="https://tshop.r10s.com/b02/bbb/e18d/7573/10e8/6318/64f4/11d1efb5e20242ac110004.jpg?_ex=486x486" alt="色紙" class="item-image">
+                <div class="item-name">色紙</div>
+                <div class="item-pinyin">sè zhǐ</div>
+                <button class="play-button">播放發音</button>
+            </div>
+            
+            <!-- 圖畫紙 -->
+            <div class="item-card" data-word="圖畫紙" data-pinyin="tú huà zhǐ">
+                <img src="https://manfa.co/image/catalog/DP3L-2622401.jpg" alt="圖畫紙" class="item-image">
+                <div class="item-name">圖畫紙</div>
+                <div class="item-pinyin">tú huà zhǐ</div>
+                <button class="play-button">播放發音</button>
+            </div>
+            
+            <!-- 鉛筆 -->
+            <div class="item-card" data-word="鉛筆" data-pinyin="qiān bǐ">
+                <img src="https://life-enrich.com/wp-content/uploads/2025/03/no-failure-pencil.png" alt="鉛筆" class="item-image">
+                <div class="item-name">鉛筆</div>
+                <div class="item-pinyin">qiān bǐ</div>
+                <button class="play-button">播放發音</button>
+            </div>
+            
+            <!-- 剪刀 -->
+            <div class="item-card" data-word="剪刀" data-pinyin="jiǎn dāo">
+                <img src="https://www.668.com.hk/4369-thickbox_default/6172-globe-nodot33-safety-paper-scissors-140mm-.jpg" alt="剪刀" class="item-image">
+                <div class="item-name">剪刀</div>
+                <div class="item-pinyin">jiǎn dāo</div>
+                <button class="play-button">播放發音</button>
+            </div>
+            
+            <!-- 紙 -->
+            <div class="item-card" data-word="紙" data-pinyin="zhǐ">
+                <div class="item-image" style="background: #f8f9fa; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                    <span style="font-size: 3rem;">📄</span>
+                </div>
+                <div class="item-name">紙</div>
+                <div class="item-pinyin">zhǐ</div>
+                <button class="play-button">播放發音</button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>使用說明</h3>
+            <p>點擊任何文具項目或「播放發音」按鈕，聆聽普通話發音</p>
+            <p>使用滑桿調整語音速度</p>
+        </div>
+        
+        <footer>
+            <p>© 2023 香港Web設計師 - 普通話學習工具</p>
+        </footer>
+    </div>
+
+    <script>
+        // 語速控制
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        
+        speedSlider.addEventListener('input', function() {
+            const speed = parseFloat(this.value);
+            if (speed < 1) {
+                speedValue.textContent = '慢速';
+            } else if (speed > 1) {
+                speedValue.textContent = '快速';
+            } else {
+                speedValue.textContent = '正常';
+            }
+        });
+        
+        // 語音播放功能
+        const itemCards = document.querySelectorAll('.item-card');
+        
+        itemCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // 防止點擊按鈕時觸發兩次
+                if (e.target.classList.contains('play-button')) return;
+                
+                const word = this.getAttribute('data-word');
+                playPronunciation(word);
+            });
+            
+            const button = card.querySelector('.play-button');
+            button.addEventListener('click', function() {
+                const word = card.getAttribute('data-word');
+                playPronunciation(word);
+            });
+        });
+        
+        function playPronunciation(word) {
+            // 使用Web Speech API
+            if ('speechSynthesis' in window) {
+                const speed = parseFloat(speedSlider.value);
+                
+                // 停止任何正在播放的語音
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'zh-CN'; // 設定為普通話
+                utterance.rate = speed; // 設定語速
+                
+                // 嘗試設定為女聲
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => 
+                    voice.lang.includes('zh') && voice.name.toLowerCase().includes('female'));
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('您的瀏覽器不支援語音合成功能，請使用Chrome、Edge或Safari瀏覽器。');
+            }
+        }
+        
+        // 載入語音列表
+        if ('speechSynthesis' in window) {
+            speechSynthesis.getVoices();
+            
+            // 某些瀏覽器需要等待語音列表載入完成
+            window.speechSynthesis.onvoiceschanged = function() {
+                console.log('語音列表已載入');
+            };
+        }
+    </script>
+</body>
+</html>
